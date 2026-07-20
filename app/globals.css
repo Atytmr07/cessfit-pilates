@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Prevent any chance of horizontal overflow at any breakpoint */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body font-light antialiased;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #8a9a82;
+    color: #f3eee6;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  /* Fraunces variable-font optical sizing: large optical size = elegant thin serifs */
+  .font-display {
+    font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 144;
+  }
+}
+
+@layer components {
+  /* Fine-print stationery eyebrow used across every section */
+  .eyebrow {
+    @apply font-body text-[10px] sm:text-[11px] uppercase text-taupe;
+    letter-spacing: 0.35em;
+  }
+
+  /* Hairline ink rule — the primary separator language of the site */
+  .hairline {
+    @apply border-t border-ink/15;
+  }
+}
+
+@layer utilities {
+  /* Warm handmade-paper fibre texture. The one permitted grain on this site:
+     whisper-faint, warm, never gritty. Sits fixed above the cream canvas. */
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.10 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Arch mask — rounded top, softer bottom. Atelier gallery framing for photos. */
+  .mask-arch {
+    border-radius: 9999px 9999px 28px 28px;
+  }
+
+  /* Editorial measure — content never runs edge to edge */
+  .measure {
+    @apply mx-auto max-w-[68ch];
+  }
+}
+
+/* Respect reduced motion globally as a safety net alongside useReducedMotion() */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
